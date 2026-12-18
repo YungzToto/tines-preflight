@@ -1,0 +1,47 @@
+{
+  "timestamp": "2026-12-17T16:15:09Z",
+  "namespace": "tines",
+  "helm_release": "tines",
+  "results": [
+    {
+      "check_id": "PG-1",
+      "name": "PostgreSQL version",
+      "status": "skip",
+      "message": "Unable to inspect: Invalid kube-config file. No configuration found.",
+      "remediation": "",
+      "details": {}
+    },
+    {
+      "check_id": "HK-1",
+      "name": "Worker replicas",
+      "status": "skip",
+      "message": "Unable to inspect: Invalid kube-config file. No configuration found.",
+      "remediation": "",
+      "details": {}
+    },
+    {
+      "check_id": "ZS-1",
+      "name": "Zero syncer lag",
+      "status": "skip",
+      "message": "Zero syncer lag metric unavailable (Prometheus unreachable or query returned no data)",
+      "remediation": "Verify Prometheus scraping of Zero syncer metrics",
+      "details": {}
+    },
+    {
+      "check_id": "PX-1",
+      "name": "Proxy env vars",
+      "status": "skip",
+      "message": "Unable to inspect pods: Invalid kube-config file. No configuration found.",
+      "remediation": "",
+      "details": {}
+    },
+    {
+      "check_id": "NP-1",
+      "name": "NetworkPolicy",
+      "status": "skip",
+      "message": "Unable to inspect: Invalid kube-config file. No configuration found.",
+      "remediation": "",
+      "details": {}
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "postgres": {"major_version": 16, "deployment": "tines-postgres"},
+  "helm": {"release": "tines", "worker_replicas": 1, "chart_version": "10.x"},
+  "zero_syncer": {"lag_seconds": 47.3, "pod": "tines-zero-syncer-0"},
+  "worker_pods": [
+    {"name": "tines-worker-0", "env": {"HTTP_PROXY": "http://proxy:8080", "HTTPS_PROXY": "http://proxy:8080"}},
+    {"name": "tines-worker-1", "env": {}}
+  ],
+  "network_policies": [],
+  "prometheus_available": false
+}

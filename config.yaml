@@ -1,0 +1,12 @@
+namespace: tines
+helm_release: tines
+thresholds:
+  postgres_min_major: 18
+  worker_min_replicas: 2
+  zero_syncer_lag_seconds: 30
+checks:
+  require_network_policy: true
+  require_proxy_env_when_enabled: true
+prometheus:
+  url: "http://prometheus.monitoring.svc:9090"
+  zero_syncer_lag_query: 'tines_zero_syncer_lag_seconds'
