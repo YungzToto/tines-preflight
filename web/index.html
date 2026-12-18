@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>tines-preflight — demo</title>
+  <style>
+    :root {
+      --bg: #0f1117;
+      --panel: #171a23;
+      --border: #2a2f3d;
+      --text: #e6e8ee;
+      --muted: #8b93a7;
+      --pass: #3fb950;
+      --warn: #d29922;
+      --fail: #f85149;
+      --skip: #6e7681;
+      --accent: #58a6ff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    header {
+      padding: 28px 24px 16px;
+      border-bottom: 1px solid var(--border);
+    }
+    h1 { margin: 0 0 6px; font-size: 20px; }
+    .subtitle { color: var(--muted); font-size: 13px; }
+    .banner {
+      margin: 16px 24px 0;
+      padding: 10px 14px;
+      background: rgba(210, 153, 34, 0.1);
+      border: 1px solid rgba(210, 153, 34, 0.4);
+      border-radius: 6px;
+      color: var(--warn);
+      font-size: 13px;
+    }
+    main { padding: 20px 24px 48px; max-width: 1100px; }
+    button {
+      background: var(--accent);
+      color: #0b0d12;
+      border: none;
+      padding: 10px 18px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    button:disabled { opacity: 0.5; cursor: not-allowed; }
+    button:hover:not(:disabled) { filter: brightness(1.1); }
+    .controls { display: flex; gap: 12px; align-items: center; margin-bottom: 20px; }
+    .status-pill {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+    .status-pill.pass { color: var(--pass); border-color: var(--pass); }
+    .status-pill.warn { color: var(--warn); border-color: var(--warn); }
+    .status-pill.fail { color: var(--fail); border-color: var(--fail); }
+    .status-pill.skip { color: var(--skip); border-color: var(--skip); }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } }
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .panel-header {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    pre {
+      margin: 0;
+      padding: 14px;
+      font-size: 12.5px;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+      max-height: 520px;
+      overflow-y: auto;
+    }
+    .check-row {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .check-row:last-child { border-bottom: none; }
+    .check-head { display: flex; gap: 10px; align-items: baseline; }
+    .tag {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 4px;
+      min-width: 48px;
+      text-align: center;
+    }
+    .tag.pass { background: rgba(63,185,80,0.15); color: var(--pass); }
+    .tag.warn { background: rgba(210,153,34,0.15); color: var(--warn); }
+    .tag.fail { background: rgba(248,81,73,0.15); color: var(--fail); }
+    .tag.skip { background: rgba(110,118,129,0.15); color: var(--skip); }
+    .check-name { font-size: 13px; font-weight: 600; }
+    .check-id { color: var(--muted); font-size: 11px; }
+    .check-msg { margin-top: 6px; font-size: 12.5px; color: var(--text); }
+    .check-rem { margin-top: 4px; font-size: 12px; color: var(--accent); }
+    .empty { padding: 24px 14px; color: var(--muted); font-size: 13px; }
+    footer {
+      padding: 16px 24px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 12px;
+    }
+    a { color: var(--accent); }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>tines-preflight</h1>
+    <div class="subtitle">Read-only preflight health check for Tines 3B self-hosted deployments</div>
+  </header>
+
+  <div class="banner">
+    Demo mode — uses embedded fixture data, no cluster connection. Against a real cluster, run the CLI with your kubeconfig.
+  </div>
+
+  <main>
+    <div class="controls">
+      <button id="run-btn">Run mock preflight</button>
+      <span id="status-pill" class="status-pill">not run</span>
+    </div>
+
+    <div class="grid">
+      <div class="panel">
+        <div class="panel-header">Checks</div>
+        <div id="checks">
+          <div class="empty">Click “Run mock preflight” to execute the checks.</div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-header">CLI output</div>
+        <pre id="text-out">—</pre>
+      </div>
+    </div>
+
+    <div class="panel" style="margin-top: 16px;">
+      <div class="panel-header">JSON report</div>
+      <pre id="json-out">—</pre>
+    </div>
+  </main>
+
+  <footer>
+    <a href="https://github.com/YungzToto/tines-preflight">github.com/YungzToto/tines-preflight</a>
+    · built as a preflight demonstration for Tines 3B self-hosted deployments
+  </footer>
+
+  <script>
+    const runBtn = document.getElementById('run-btn');
+    const statusPill = document.getElementById('status-pill');
+    const checksEl = document.getElementById('checks');
+    const textOut = document.getElementById('text-out');
+    const jsonOut = document.getElementById('json-out');
+
+    function setStatus(status) {
+      statusPill.className = 'status-pill ' + status;
+      statusPill.textContent = status;
+    }
+
+    function renderChecks(report) {
+      checksEl.innerHTML = '';
+      report.results.forEach(r => {
+        const row = document.createElement('div');
+        row.className = 'check-row';
+        row.innerHTML = `
+          <div class="check-head">
+            <span class="tag ${r.status}">${r.status.toUpperCase()}</span>
+            <span class="check-name">${r.name}</span>
+            <span class="check-id">${r.check_id}</span>
+          </div>
+          <div class="check-msg">${r.message}</div>
+          ${r.remediation && (r.status === 'warn' || r.status === 'fail')
+            ? `<div class="check-rem">→ ${r.remediation}</div>`
+            : ''}
+        `;
+        checksEl.appendChild(row);
+      });
+    }
+
+    runBtn.addEventListener('click', async () => {
+      runBtn.disabled = true;
+      runBtn.textContent = 'Running…';
+      setStatus('skip');
+      try {
+        const resp = await fetch('/run', { method: 'POST' });
+        const data = await resp.json();
+        renderChecks(data.report);
+        textOut.textContent = data.text;
+        jsonOut.textContent = JSON.stringify(data.report, null, 2);
+        setStatus(data.report.results
+          .reduce((worst, r) => {
+            const order = { pass: 0, skip: 1, warn: 2, fail: 3 };
+            return order[r.status] > order[worst] ? r.status : worst;
+          }, 'pass'));
+      } catch (e) {
+        checksEl.innerHTML = `<div class="empty">Error: ${e.message}</div>`;
+        setStatus('fail');
+      } finally {
+        runBtn.disabled = false;
+        runBtn.textContent = 'Run mock preflight';
+      }
+    });
+  </script>
+</body>
+</html>
