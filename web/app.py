@@ -15,7 +15,7 @@ from flask import Flask, jsonify, render_template
 # Allow importing the CLI module from the repo root
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-import tines_preflight as tp
+import tines-preflight as tp
 
 app = Flask(__name__)
 
