@@ -16,13 +16,6 @@ Tines 3B self-hosted release notes are dense with operational prerequisites that
 
 -> Entry-level automation engineers (the role this prototype is designed to demonstrate fitness for).
 
-## Live demo
-
-https://tines-preflight-demo.onrender.com
-
-> **Note:** the demo runs against embedded fixture data (no cluster connection).
-> Free-tier hosting spins down after inactivity, so the first load may take 30 seconds to execute.
-
 ## Running the web demo locally
 
     pip install -r web/requirements.txt
