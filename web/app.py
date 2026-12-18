@@ -15,10 +15,18 @@ from flask import Flask, jsonify, render_template
 # Allow importing the CLI module from the repo root
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-import tines-preflight as tp
+import tines_preflight as tp
 
-app = Flask(__name__)
+# Get the absolute path of the web/ directory
+WEB_DIR = os.path.dirname(os.path.abspath(__file__))
 
+# Point Flask to the templates folder (adjust if yours is named differently)
+app = Flask(
+    __name__,
+    template_folder=os.path.join(WEB_DIR, "templates")
+)
+
+# app = Flask(__name__)
 
 def run_mock_preflight():
     """Run all checks in mock mode and return (text, report_dict, exit_code)."""
